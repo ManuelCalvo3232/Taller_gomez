@@ -1,12 +1,14 @@
-<?php
-require __DIR__ . '/../src/auth/acceso.php';
-require __DIR__ . '/../src/config/database.php';
-require __DIR__ . '/../src/dominio/trabajos.php';
-require __DIR__ . '/../src/views/layout.php';
+<?php                                                                 // abre el bloque de código PHP
+require __DIR__ . '/../src/auth/acceso.php';                        // incluye acceso.php: sesión y control de login
+require __DIR__ . '/../src/config/database.php';                    // incluye la función de conexión a la base
+require __DIR__ . '/../src/dominio/trabajos.php';                   // incluye las reglas de estados de trabajo
+require __DIR__ . '/../src/views/layout.php';                       // incluye las funciones de diseño de la página
 
-requerir_rol('cliente');
+requerir_rol('cliente');                                            // solo el cliente puede ver su historial
 
-$pdo = conectar();
+$pdo = conectar();                                                  // abre la conexión a la base
+// Trae los trabajos del cliente con su turno, vehículo y diagnóstico.
+// El total aprobado sale de una subconsulta: el último presupuesto aprobado del trabajo (LIMIT 1).
 $stmt = $pdo->prepare(
     "SELECT t.id_trabajo, t.estado, tu.fecha_hora, tu.motivo, v.patente, v.modelo,
             d.descripcion AS diagnostico,
@@ -19,36 +21,36 @@ $stmt = $pdo->prepare(
      LEFT JOIN diagnosticos d ON d.id_trabajo = t.id_trabajo
      WHERE v.id_cliente = ?
      ORDER BY tu.fecha_hora DESC"
-);
-$stmt->execute([(int) $_SESSION['usuario_id']]);
-$trabajos = $stmt->fetchAll();
+);                                                                  // cierra la preparación de la consulta
+$stmt->execute([(int) $_SESSION['usuario_id']]);                    // ejecuta con el id del cliente logueado
+$trabajos = $stmt->fetchAll();                                      // guarda todas las filas en un arreglo
 
-inicio_html('Historial de trabajos');
+inicio_html('Historial de trabajos');                               // dibuja el inicio de la página con su título
 ?>
-<h1>Historial de trabajos</h1>
+<h1>Historial de trabajos</h1>                                      <!-- título de la página -->
 
-<div class="lista">
-  <?php if (!$trabajos): ?>
-    <p class="vacio">Todavía no tenés trabajos registrados.</p>
-  <?php endif; ?>
-  <?php foreach ($trabajos as $t): ?>
-    <div class="item <?= $t['estado'] === 'listo' ? '' : 'asignado' ?>">
-      <div>
-        <div class="titulo"><?= htmlspecialchars($t['modelo']) ?> · <?= htmlspecialchars($t['patente']) ?></div>
-        <div class="detalle">
-          <?= date('d/m/Y H:i', strtotime($t['fecha_hora'])) ?> · <?= htmlspecialchars($t['motivo']) ?>
-        </div>
-        <?php if (!empty($t['diagnostico'])): ?>
-          <div class="detalle">Diagnóstico: <?= htmlspecialchars($t['diagnostico']) ?></div>
-        <?php endif; ?>
-        <?php if ($t['total_aprobado'] !== null): ?>
-          <div class="detalle">Total aprobado: $ <?= number_format((float) $t['total_aprobado'], 2, ',', '.') ?></div>
-        <?php endif; ?>
-      </div>
-      <div><?= badge_estado($t['estado']) ?></div>
-    </div>
-  <?php endforeach; ?>
-</div>
+<div class="lista">                                                 <!-- contenedor de la lista de trabajos -->
+  <?php if (!$trabajos): ?>                                         <!-- si no hay trabajos -->
+    <p class="vacio">Todavía no tenés trabajos registrados.</p>     <!-- mensaje de lista vacía -->
+  <?php endif; ?>                                                   <!-- fin del caso vacío -->
+  <?php foreach ($trabajos as $t): ?>                               <!-- recorre cada trabajo -->
+    <div class="item <?= $t['estado'] === 'listo' ? '' : 'asignado' ?>">  <!-- tarjeta del trabajo; "asignado" si todavía no está listo -->
+      <div>                                                         <!-- bloque de textos -->
+        <div class="titulo"><?= htmlspecialchars($t['modelo']) ?> · <?= htmlspecialchars($t['patente']) ?></div>  <!-- modelo y patente escapados -->
+        <div class="detalle">                                       <!-- fecha del turno y motivo -->
+          <?= date('d/m/Y H:i', strtotime($t['fecha_hora'])) ?> · <?= htmlspecialchars($t['motivo']) ?>  <!-- fecha formateada y motivo escapado -->
+        </div>                                                      <!-- cierra el detalle -->
+        <?php if (!empty($t['diagnostico'])): ?>                    <!-- si hay diagnóstico cargado -->
+          <div class="detalle">Diagnóstico: <?= htmlspecialchars($t['diagnostico']) ?></div>  <!-- muestra el diagnóstico escapado -->
+        <?php endif; ?>                                             <!-- fin del caso de diagnóstico -->
+        <?php if ($t['total_aprobado'] !== null): ?>                <!-- si hay un presupuesto aprobado -->
+          <div class="detalle">Total aprobado: $ <?= number_format((float) $t['total_aprobado'], 2, ',', '.') ?></div>  <!-- total con formato argentino -->
+        <?php endif; ?>                                             <!-- fin del caso de total -->
+      </div>                                                        <!-- cierra el bloque de textos -->
+      <div><?= badge_estado($t['estado']) ?></div>                  <!-- badge con el estado del trabajo -->
+    </div>                                                          <!-- cierra la tarjeta del trabajo -->
+  <?php endforeach; ?>                                              <!-- fin del recorrido -->
+</div>                                                              <!-- cierra la lista -->
 
 <?php
-fin_html();
+fin_html();                                                         // cierra el documento HTML

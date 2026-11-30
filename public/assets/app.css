@@ -1,278 +1,279 @@
+/* Importa la tipografía Inter de Google Fonts, con los pesos 400, 600, 700 y 800 */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 
 /* Paleta: carbón, rojo y blanco */
-:root {
-  --carbon: #171717;       /* fondos y encabezados */
-  --rojo: #E63946;         /* botones y destacados */
-  --blanco: #FFFFFF;       /* fondos y textos sobre negro */
-  --gris-claro: #F2F2F2;   /* fondo de la página */
-  --gris-oscuro: #292929;  /* tarjetas y elementos secundarios */
-  --gris-medio: #8A8A8A;
-  --borde: #DADADA;
-}
+:root {                                                             /* define las variables de color de todo el sitio */
+  --carbon: #171717;       /* fondos y encabezados */               /* color negro carbón para fondos y encabezados */
+  --rojo: #E63946;         /* botones y destacados */               /* color rojo para botones y destacados */
+  --blanco: #FFFFFF;       /* fondos y textos sobre negro */        /* color blanco para fondos y textos sobre negro */
+  --gris-claro: #F2F2F2;   /* fondo de la página */                 /* gris muy claro para el fondo general */
+  --gris-oscuro: #292929;  /* tarjetas y elementos secundarios */   /* gris oscuro para tarjetas y elementos secundarios */
+  --gris-medio: #8A8A8A;                                            /* gris medio para textos secundarios */
+  --borde: #DADADA;                                                 /* gris para bordes y separadores */
+}                                                                   /* fin de las variables */
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; }                                       /* hace que el ancho incluya el padding y el borde */
 
-body {
-  margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--gris-claro);
-  color: var(--carbon);
-  line-height: 1.5;
-}
+body {                                                              /* estilos generales del cuerpo de la página */
+  margin: 0;                                                        /* quita el margen por defecto */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* tipografía, con respaldos del sistema */
+  background: var(--gris-claro);                                    /* fondo gris claro */
+  color: var(--carbon);                                             /* texto en carbón */
+  line-height: 1.5;                                                 /* interlineado de 1.5 veces el tamaño */
+}                                                                   /* fin de body */
 
-h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }
-h1 { font-size: 1.8rem; font-weight: 800; }
-h2 { font-size: 1.2rem; font-weight: 700; margin-top: 28px; }
-h3 { font-size: 1rem; font-weight: 700; margin-top: 16px; }
-a { color: var(--rojo); }
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }                 /* títulos: sin margen arriba, 12px abajo, interlineado ajustado */
+h1 { font-size: 1.8rem; font-weight: 800; }                         /* título principal: grande y muy grueso */
+h2 { font-size: 1.2rem; font-weight: 700; margin-top: 28px; }       /* subtítulo: mediano, grueso, con espacio arriba */
+h3 { font-size: 1rem; font-weight: 700; margin-top: 16px; }         /* título de tarjeta: chico, grueso, con espacio arriba */
+a { color: var(--rojo); }                                           /* los enlaces van en rojo */
 
 /* Barra superior */
-.barra {
-  background: var(--carbon);
-  color: var(--blanco);
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 14px 24px;
-  flex-wrap: wrap;
-}
-.marca {
-  color: var(--blanco);
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-decoration: none;
-  border-left: 4px solid var(--rojo);
-  padding-left: 10px;
-}
-.menu { display: flex; gap: 18px; flex-wrap: wrap; }
-.menu a { color: var(--blanco); text-decoration: none; opacity: .85; font-weight: 600; }
-.menu a:hover { opacity: 1; color: var(--rojo); }
-.salir { margin-left: auto; }
-.btn-link {
-  background: none; border: 0; color: var(--blanco);
-  cursor: pointer; font: inherit; font-weight: 600; opacity: .85;
-}
-.btn-link:hover { opacity: 1; color: var(--rojo); }
+.barra {                                                            /* barra de navegación superior */
+  background: var(--carbon);                                        /* fondo carbón */
+  color: var(--blanco);                                             /* texto blanco */
+  display: flex;                                                    /* organiza sus elementos en fila */
+  align-items: center;                                              /* centra verticalmente los elementos */
+  gap: 24px;                                                        /* separación entre elementos */
+  padding: 14px 24px;                                               /* espacio interno */
+  flex-wrap: wrap;                                                  /* permite que los elementos pasen a otra fila */
+}                                                                   /* fin de .barra */
+.marca {                                                            /* logo o nombre de la marca en la barra */
+  color: var(--blanco);                                             /* texto blanco */
+  font-weight: 800;                                                 /* muy grueso */
+  letter-spacing: .08em;                                            /* espacio entre letras */
+  text-decoration: none;                                            /* sin subrayado */
+  border-left: 4px solid var(--rojo);                               /* línea roja a la izquierda */
+  padding-left: 10px;                                               /* espacio entre la línea y el texto */
+}                                                                   /* fin de .marca */
+.menu { display: flex; gap: 18px; flex-wrap: wrap; }               /* menú en fila, con separación entre opciones */
+.menu a { color: var(--blanco); text-decoration: none; opacity: .85; font-weight: 600; }  /* enlaces del menú: blancos, sin subrayado, un poco transparentes */
+.menu a:hover { opacity: 1; color: var(--rojo); }                  /* al pasar el mouse: opacidad total y rojo */
+.salir { margin-left: auto; }                                      /* empuja el botón de salir hacia la derecha */
+.btn-link {                                                         /* botón con forma de enlace */
+  background: none; border: 0; color: var(--blanco);                /* sin fondo ni borde, texto blanco */
+  cursor: pointer; font: inherit; font-weight: 600; opacity: .85;   /* manito al pasar, hereda la fuente, grueso, algo transparente */
+}                                                                   /* fin de .btn-link */
+.btn-link:hover { opacity: 1; color: var(--rojo); }                /* al pasar el mouse: opacidad total y rojo */
 
 /* Contenedor y tarjetas */
-.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-.tarjeta {
-  background: var(--blanco);
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
-  border-top: 3px solid transparent;
-}
-.tarjeta.destacada { border-top-color: var(--rojo); }
-.auth { max-width: 420px; margin: 32px auto; }
-.auth .tarjeta { border-top-color: var(--rojo); }
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }  /* contenedor centrado con ancho máximo de 1100px */
+.tarjeta {                                                          /* tarjeta blanca con sombra */
+  background: var(--blanco);                                        /* fondo blanco */
+  border-radius: 10px;                                              /* esquinas redondeadas */
+  padding: 20px;                                                    /* espacio interno */
+  margin-bottom: 16px;                                              /* espacio debajo */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);                         /* sombra suave */
+  border-top: 3px solid transparent;                                /* borde superior invisible, para poder pintarlo después */
+}                                                                   /* fin de .tarjeta */
+.tarjeta.destacada { border-top-color: var(--rojo); }              /* tarjeta destacada: borde superior rojo */
+.auth { max-width: 420px; margin: 32px auto; }                     /* bloque de login o registro: ancho chico y centrado */
+.auth .tarjeta { border-top-color: var(--rojo); }                  /* la tarjeta de login o registro lleva borde rojo */
 
 /* Botones */
-.btn {
-  display: inline-block;
-  background: var(--rojo);
-  color: var(--blanco);
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 18px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-}
-.btn:hover { filter: brightness(.92); }
-.btn-oscuro { background: var(--gris-oscuro); }
-.btn-outline { background: transparent; color: var(--carbon); box-shadow: inset 0 0 0 2px var(--carbon); }
-.btn-outline:hover { background: var(--carbon); color: var(--blanco); filter: none; }
-.btn-grande { padding: 14px 22px; font-size: 1.05rem; width: 100%; }
-.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.btn {                                                              /* botón principal */
+  display: inline-block;                                            /* se comporta como texto en línea con tamaño de bloque */
+  background: var(--rojo);                                          /* fondo rojo */
+  color: var(--blanco);                                             /* texto blanco */
+  border: 0;                                                        /* sin borde */
+  border-radius: 8px;                                               /* esquinas redondeadas */
+  padding: 10px 18px;                                               /* espacio interno */
+  font: inherit;                                                    /* hereda la fuente */
+  font-weight: 700;                                                 /* grueso */
+  cursor: pointer;                                                  /* manito al pasar el mouse */
+  text-decoration: none;                                            /* sin subrayado, por si es un enlace */
+}                                                                   /* fin de .btn */
+.btn:hover { filter: brightness(.92); }                             /* al pasar el mouse, lo oscurece un poco */
+.btn-oscuro { background: var(--gris-oscuro); }                     /* variante oscura del botón */
+.btn-outline { background: transparent; color: var(--carbon); box-shadow: inset 0 0 0 2px var(--carbon); }  /* variante con contorno, sin relleno */
+.btn-outline:hover { background: var(--carbon); color: var(--blanco); filter: none; }  /* el contorno se llena de carbón al pasar el mouse */
+.btn-grande { padding: 14px 22px; font-size: 1.05rem; width: 100%; }  /* variante grande, a todo el ancho */
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }  /* fila de dos botones iguales, con separación */
 
 /* Formularios */
-.formulario {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px 18px;
-}
-.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; }
-.campo input, .campo select, .campo textarea {
-  font: inherit;
-  font-weight: 400;
-  padding: 10px 12px;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  background: var(--blanco);
-  color: var(--carbon);
-}
-.campo input:focus, .campo select:focus, .campo textarea:focus {
-  outline: none;
-  border-color: var(--rojo);
-  box-shadow: 0 0 0 3px rgba(230, 57, 70, .2);
-}
-.completo { grid-column: 1 / -1; }
-.formulario .btn { justify-self: start; }
+.formulario {                                                       /* formulario en cuadrícula */
+  display: grid;                                                    /* usa cuadrícula */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));      /* columnas de al menos 220px que se acomodan solas */
+  gap: 14px 18px;                                                   /* separación vertical y horizontal */
+}                                                                   /* fin de .formulario */
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; }  /* campo: etiqueta arriba y control abajo */
+.campo input, .campo select, .campo textarea {                      /* controles dentro de un campo */
+  font: inherit;                                                    /* hereda la fuente */
+  font-weight: 400;                                                 /* texto normal */
+  padding: 10px 12px;                                               /* espacio interno */
+  border: 1px solid var(--borde);                                   /* borde gris */
+  border-radius: 8px;                                               /* esquinas redondeadas */
+  background: var(--blanco);                                        /* fondo blanco */
+  color: var(--carbon);                                             /* texto carbón */
+}                                                                   /* fin de los controles */
+.campo input:focus, .campo select:focus, .campo textarea:focus {    /* cuando el control tiene el foco */
+  outline: none;                                                    /* quita el contorno del navegador */
+  border-color: var(--rojo);                                        /* el borde pasa a rojo */
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, .2);                      /* y aparece un halo rojo suave */
+}                                                                   /* fin del foco */
+.completo { grid-column: 1 / -1; }                                 /* el elemento ocupa todas las columnas */
+.formulario .btn { justify-self: start; }                          /* el botón del formulario va alineado a la izquierda */
 
 /* Mensajes */
-.alerta { padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
-.alerta-ok { background: var(--carbon); color: var(--blanco); border-left: 4px solid var(--rojo); }
-.alerta-error { background: var(--blanco); color: var(--rojo); border: 1px solid var(--rojo); }
+.alerta { padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }  /* caja de mensaje genérica */
+.alerta-ok { background: var(--carbon); color: var(--blanco); border-left: 4px solid var(--rojo); }  /* mensaje de éxito: carbón con línea roja */
+.alerta-error { background: var(--blanco); color: var(--rojo); border: 1px solid var(--rojo); }  /* mensaje de error: blanco con borde rojo */
 
 /* Badges de estado */
-.badge {
-  display: inline-block;
-  font-size: .75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--gris-oscuro);
-  color: var(--blanco);
-  white-space: nowrap;
-}
-.badge-pendiente { background: var(--gris-medio); }
-.badge-activo { background: var(--rojo); }
-.badge-cerrado { background: var(--blanco); color: var(--carbon); box-shadow: inset 0 0 0 2px var(--carbon); }
-.badge-rechazado { background: var(--carbon); color: var(--rojo); }
+.badge {                                                            /* etiqueta chica de estado */
+  display: inline-block;                                            /* se muestra en línea */
+  font-size: .75rem;                                                /* texto chico */
+  font-weight: 800;                                                 /* muy grueso */
+  text-transform: uppercase;                                        /* en mayúsculas */
+  letter-spacing: .05em;                                            /* espacio entre letras */
+  padding: 4px 10px;                                                /* espacio interno */
+  border-radius: 999px;                                             /* forma de píldora */
+  background: var(--gris-oscuro);                                   /* fondo gris oscuro por defecto */
+  color: var(--blanco);                                             /* texto blanco */
+  white-space: nowrap;                                              /* no corta el texto en dos líneas */
+}                                                                   /* fin de .badge */
+.badge-pendiente { background: var(--gris-medio); }                /* badge pendiente: gris medio */
+.badge-activo { background: var(--rojo); }                         /* badge activo: rojo */
+.badge-cerrado { background: var(--blanco); color: var(--carbon); box-shadow: inset 0 0 0 2px var(--carbon); }  /* badge cerrado: blanco con contorno */
+.badge-rechazado { background: var(--carbon); color: var(--rojo); }  /* badge rechazado: carbón con texto rojo */
 
 /* Tablas */
-.tabla-wrap { overflow-x: auto; border-radius: 10px; }
-.tabla { width: 100%; border-collapse: collapse; background: var(--blanco); }
-.tabla th {
-  background: var(--carbon);
-  color: var(--blanco);
-  text-align: left;
-  padding: 10px 12px;
-  font-size: .78rem;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-.tabla td { padding: 10px 12px; border-bottom: 1px solid #EDEDED; vertical-align: top; }
-.tabla tr:last-child td { border-bottom: 0; }
-.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-wrap { overflow-x: auto; border-radius: 10px; }             /* contenedor de tabla: scroll horizontal si no entra */
+.tabla { width: 100%; border-collapse: collapse; background: var(--blanco); }  /* tabla a todo el ancho, sin separación entre celdas */
+.tabla th {                                                         /* encabezado de tabla */
+  background: var(--carbon);                                        /* fondo carbón */
+  color: var(--blanco);                                             /* texto blanco */
+  text-align: left;                                                 /* alineado a la izquierda */
+  padding: 10px 12px;                                               /* espacio interno */
+  font-size: .78rem;                                                /* texto chico */
+  text-transform: uppercase;                                        /* en mayúsculas */
+  letter-spacing: .05em;                                            /* espacio entre letras */
+}                                                                   /* fin de th */
+.tabla td { padding: 10px 12px; border-bottom: 1px solid #EDEDED; vertical-align: top; }  /* celda: espacio interno, línea inferior y alineada arriba */
+.tabla tr:last-child td { border-bottom: 0; }                      /* la última fila no lleva línea inferior */
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }  /* columnas de números: alineados a la derecha, con dígitos del mismo ancho */
 
 /* Tiles del dashboard */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 8px; }
-.stat { background: var(--gris-oscuro); color: var(--blanco); padding: 18px; border-radius: 10px; border-left: 4px solid var(--rojo); }
-.stat .valor { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.stat .etiqueta { font-size: .85rem; opacity: .8; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 8px; }  /* fila de tarjetas de números, que se acomodan solas */
+.stat { background: var(--gris-oscuro); color: var(--blanco); padding: 18px; border-radius: 10px; border-left: 4px solid var(--rojo); }  /* tarjeta de número: gris oscuro con línea roja */
+.stat .valor { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }  /* el número grande y grueso, con dígitos parejos */
+.stat .etiqueta { font-size: .85rem; opacity: .8; }                /* la etiqueta chica y algo transparente */
 
 /* Horarios como botones */
-.horarios { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  background: var(--blanco);
-  color: var(--carbon);
-  border: 2px solid var(--carbon);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.chip:hover { border-color: var(--rojo); color: var(--rojo); }
-.chip.seleccionado { background: var(--rojo); border-color: var(--rojo); color: var(--blanco); }
+.horarios { display: flex; flex-wrap: wrap; gap: 8px; }            /* contenedor de horarios en fila, con salto de línea */
+.chip {                                                             /* botón de horario en forma de píldora */
+  background: var(--blanco);                                        /* fondo blanco */
+  color: var(--carbon);                                             /* texto carbón */
+  border: 2px solid var(--carbon);                                  /* borde carbón */
+  border-radius: 999px;                                             /* forma de píldora */
+  padding: 8px 14px;                                                /* espacio interno */
+  font: inherit;                                                    /* hereda la fuente */
+  font-weight: 600;                                                 /* semigrueso */
+  cursor: pointer;                                                  /* manito al pasar el mouse */
+}                                                                   /* fin de .chip */
+.chip:hover { border-color: var(--rojo); color: var(--rojo); }     /* al pasar el mouse, borde y texto rojos */
+.chip.seleccionado { background: var(--rojo); border-color: var(--rojo); color: var(--blanco); }  /* horario elegido: fondo rojo y texto blanco */
 
 /* Etapas del trabajo */
-.etapas { display: flex; list-style: none; padding: 0; margin: 0 0 20px; }
-.etapas li {
-  flex: 1;
-  text-align: center;
-  font-size: .78rem;
-  color: var(--gris-medio);
-  position: relative;
-  padding-top: 26px;
-}
-.etapas li::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--borde);
-}
-.etapas li.hecha { color: var(--carbon); font-weight: 600; }
-.etapas li.hecha::before { background: var(--carbon); }
-.etapas li.activa { color: var(--rojo); font-weight: 800; }
-.etapas li.activa::before { background: var(--rojo); box-shadow: 0 0 0 4px rgba(230, 57, 70, .25); }
+.etapas { display: flex; list-style: none; padding: 0; margin: 0 0 20px; }  /* barra de etapas en fila, sin viñetas */
+.etapas li {                                                        /* cada etapa */
+  flex: 1;                                                          /* todas ocupan el mismo ancho */
+  text-align: center;                                               /* texto centrado */
+  font-size: .78rem;                                                /* texto chico */
+  color: var(--gris-medio);                                         /* texto gris por defecto */
+  position: relative;                                               /* base para posicionar el punto */
+  padding-top: 26px;                                                /* espacio arriba para el punto */
+}                                                                   /* fin de li */
+.etapas li::before {                                                /* el punto de cada etapa */
+  content: '';                                                      /* sin texto, solo es una forma */
+  position: absolute;                                               /* se posiciona dentro de la etapa */
+  top: 6px;                                                         /* a 6px del borde superior */
+  left: 50%;                                                        /* centrado horizontalmente */
+  transform: translateX(-50%);                                      /* corrige el centrado restando la mitad de su ancho */
+  width: 14px;                                                      /* ancho del punto */
+  height: 14px;                                                     /* alto del punto */
+  border-radius: 50%;                                               /* lo vuelve un círculo */
+  background: var(--borde);                                         /* gris por defecto */
+}                                                                   /* fin de ::before */
+.etapas li.hecha { color: var(--carbon); font-weight: 600; }       /* etapa cumplida: texto carbón y semigrueso */
+.etapas li.hecha::before { background: var(--carbon); }            /* etapa cumplida: punto carbón */
+.etapas li.activa { color: var(--rojo); font-weight: 800; }        /* etapa actual: texto rojo y muy grueso */
+.etapas li.activa::before { background: var(--rojo); box-shadow: 0 0 0 4px rgba(230, 57, 70, .25); }  /* etapa actual: punto rojo con halo */
 
 /* Listas de trabajos como tarjetas */
-.lista { display: grid; gap: 12px; }
-.item {
-  background: var(--blanco);
-  border-radius: 10px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
-  border-left: 4px solid var(--carbon);
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.item.asignado { border-left-color: var(--rojo); }
-.item .titulo { font-weight: 800; font-size: 1.05rem; }
-.item .detalle { color: #555; font-size: .92rem; }
-.vacio { color: var(--gris-medio); font-style: italic; }
+.lista { display: grid; gap: 12px; }                               /* lista en cuadrícula con separación */
+.item {                                                             /* fila de la lista, como tarjeta */
+  background: var(--blanco);                                        /* fondo blanco */
+  border-radius: 10px;                                              /* esquinas redondeadas */
+  padding: 16px;                                                    /* espacio interno */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);                         /* sombra suave */
+  border-left: 4px solid var(--carbon);                             /* línea carbón a la izquierda */
+  display: flex;                                                    /* contenido en fila */
+  justify-content: space-between;                                   /* separa los extremos */
+  gap: 16px;                                                        /* separación entre elementos */
+  flex-wrap: wrap;                                                  /* permite pasar a otra fila */
+}                                                                   /* fin de .item */
+.item.asignado { border-left-color: var(--rojo); }                 /* ítem asignado: línea roja */
+.item .titulo { font-weight: 800; font-size: 1.05rem; }            /* título del ítem: muy grueso */
+.item .detalle { color: #555; font-size: .92rem; }                 /* detalle del ítem: gris oscuro y chico */
+.vacio { color: var(--gris-medio); font-style: italic; }           /* texto de lista vacía: gris e itálica */
 
 /* Pantallas chicas */
-@media (max-width: 640px) {
-  .barra { padding: 12px 16px; gap: 12px; }
-  .salir { margin-left: 0; }
-  h1 { font-size: 1.5rem; }
-  .acciones { grid-template-columns: 1fr; }
-  .tarjeta { padding: 16px; }
-  .etapas li { font-size: .66rem; }
-}
+@media (max-width: 640px) {                                         /* reglas para pantallas de hasta 640px de ancho */
+  .barra { padding: 12px 16px; gap: 12px; }                        /* barra con menos espacio */
+  .salir { margin-left: 0; }                                        /* el botón de salir ya no se empuja a la derecha */
+  h1 { font-size: 1.5rem; }                                         /* título más chico */
+  .acciones { grid-template-columns: 1fr; }                        /* los botones de acción quedan uno debajo del otro */
+  .tarjeta { padding: 16px; }                                       /* tarjetas con menos espacio interno */
+  .etapas li { font-size: .66rem; }                                 /* etapas con texto más chico */
+}                                                                   /* fin de la regla de pantallas chicas */
 /* Formulario de turnos: auto o moto */
-fieldset.tipo { border: 0; padding: 0; margin: 0; display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; }
-fieldset.tipo legend { font-weight: 600; font-size: .92rem; margin-bottom: 6px; padding: 0; }
-fieldset.tipo label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-fieldset.tipo input[type="radio"] { accent-color: var(--rojo); width: 18px; height: 18px; }
-.campo small { color: var(--gris-medio); font-weight: 400; }
-.grupo { display: contents; }
-[hidden] { display: none !important; }
+fieldset.tipo { border: 0; padding: 0; margin: 0; display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; }  /* grupo de tipo: sin borde ni espacios, en fila */
+fieldset.tipo legend { font-weight: 600; font-size: .92rem; margin-bottom: 6px; padding: 0; }  /* título del grupo: semigrueso y con espacio abajo */
+fieldset.tipo label { display: flex; align-items: center; gap: 6px; cursor: pointer; }  /* cada opción: en fila, centrada, con manito */
+fieldset.tipo input[type="radio"] { accent-color: var(--rojo); width: 18px; height: 18px; }  /* el botón de radio se pinta en rojo y tiene tamaño fijo */
+.campo small { color: var(--gris-medio); font-weight: 400; }      /* texto de ayuda dentro de un campo: gris y normal */
+.grupo { display: contents; }                                       /* el contenedor no genera caja propia, sus hijos se acomodan como si fueran hermanos */
+[hidden] { display: none !important; }                              /* todo lo que tenga el atributo hidden se oculta, aunque otra regla diga lo contrario */
 
 /* Tarjetas del panel: la flecha no compite con los botones de acción */
-a.item { transition: border-left-color .15s; }
-a.item:hover { border-left-color: var(--rojo); }
-.flecha { color: var(--gris-medio); font-size: 1.4rem; font-weight: 800; transition: color .15s, transform .15s; }
-a.item:hover .flecha { color: var(--rojo); transform: translateX(4px); }
+a.item { transition: border-left-color .15s; }                     /* al cambiar el borde izquierdo, lo hace en 0,15 segundos */
+a.item:hover { border-left-color: var(--rojo); }                   /* al pasar el mouse, la línea izquierda se pone roja */
+.flecha { color: var(--gris-medio); font-size: 1.4rem; font-weight: 800; transition: color .15s, transform .15s; }  /* flecha gris y grande; cambia de color y de posición con transición */
+a.item:hover .flecha { color: var(--rojo); transform: translateX(4px); }  /* al pasar el mouse sobre la tarjeta, la flecha se pone roja y se corre 4px */
 
 /* Menú hamburguesa: solo en pantallas chicas */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: 0;
-  padding: 6px;
-  cursor: pointer;
-  order: 2;
-}
-.menu-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--blanco);
-  transition: transform .2s, opacity .2s;
-}
-@media (max-width: 640px) {
-  .barra { flex-wrap: wrap; }
-  .salir { order: 1; }
-  .menu-toggle { display: flex; }
-  .menu {
-    display: none;
-    order: 3;
-    width: 100%;
-    flex-direction: column;
-    gap: 0;
-  }
-  .menu a { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .15); }
-  .barra.abierta .menu { display: flex; }
-  .barra.abierta .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .barra.abierta .menu-toggle span:nth-child(2) { opacity: 0; }
-  .barra.abierta .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-}
+.menu-toggle {                                                      /* botón de las tres rayas */
+  display: none;                                                    /* oculto por defecto (en pantallas grandes) */
+  flex-direction: column;                                           /* las rayas se apilan verticalmente */
+  gap: 5px;                                                         /* separación entre rayas */
+  background: none;                                                 /* sin fondo */
+  border: 0;                                                        /* sin borde */
+  padding: 6px;                                                     /* espacio alrededor de las rayas */
+  cursor: pointer;                                                  /* manito al pasar el mouse */
+  order: 2;                                                         /* va después del logo y del botón de salir en la barra */
+}                                                                   /* fin de .menu-toggle */
+.menu-toggle span {                                                 /* cada raya del botón */
+  display: block;                                                   /* ocupa una línea propia */
+  width: 24px;                                                      /* ancho de la raya */
+  height: 2px;                                                      /* grosor de la raya */
+  background: var(--blanco);                                        /* color blanco */
+  transition: transform .2s, opacity .2s;                           /* transición suave al girar o desvanecer */
+}                                                                   /* fin de las rayas */
+@media (max-width: 640px) {                                         /* reglas del menú para pantallas chicas */
+  .barra { flex-wrap: wrap; }                                       /* la barra puede ocupar varias filas */
+  .salir { order: 1; }                                              /* el botón de salir va después del logo */
+  .menu-toggle { display: flex; }                                   /* muestra el botón de las tres rayas */
+  .menu {                                                           /* el menú en pantallas chicas */
+    display: none;                                                  /* oculto hasta que se abra */
+    order: 3;                                                       /* va al final de la barra */
+    width: 100%;                                                    /* ocupa todo el ancho */
+    flex-direction: column;                                         /* las opciones se apilan */
+    gap: 0;                                                         /* sin separación extra */
+  }                                                                 /* fin de .menu */
+  .menu a { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .15); }  /* cada opción tiene espacio y una línea arriba */
+  .barra.abierta .menu { display: flex; }                           /* cuando la barra está abierta, el menú se muestra */
+  .barra.abierta .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }  /* la primera raya se gira para formar una X */
+  .barra.abierta .menu-toggle span:nth-child(2) { opacity: 0; }     /* la raya del medio desaparece */
+  .barra.abierta .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }  /* la tercera raya se gira para completar la X */
+}                                                                   /* fin de las reglas del menú */
